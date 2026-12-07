@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jajan Robux – Akun Roblox & Topup Robux</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0b10;--card:#1a141d;--line:#2d2333;--tx:#f6eef8;--mut:#a595ab;--pk:#ff3d8b;--pk2:#ff7ab3}
+:root.l{--bg:#fff7fb;--card:#fff;--line:#f1d3e2;--tx:#2a1020;--mut:#7d6272}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Sora,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.logo{font-weight:800;font-size:17px;white-space:nowrap;color:var(--pk)}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{padding:7px 12px;border-radius:99px;color:var(--mut);text-decoration:none;white-space:nowrap;font-size:14px;cursor:pointer}
+nav a.on{background:var(--pk);color:#fff}
+.r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;position:relative}
+.ib b{position:absolute;top:-4px;right:-4px;background:var(--pk);color:#fff;border-radius:99px;font-size:10px;padding:1px 5px}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:99px;padding:8px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--line)}
+main{max-width:1080px;margin:auto;padding:18px 14px 60px}
+.hero{border-radius:18px;padding:26px 20px;background:linear-gradient(135deg,#ff3d8b,#7b1fa2 70%,#1a0b24);color:#fff;margin-bottom:22px}
+.hero h1{font-size:26px;line-height:1.2;max-width:520px}.hero p{margin:8px 0 14px;max-width:460px;opacity:.9}
+h2{font-size:20px;margin:6px 0 4px}.sub{color:var(--mut);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:28px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.c .p{font-weight:800;font-size:18px;color:var(--pk2)}.tag{font-size:12px;color:var(--mut)}
+.out{opacity:.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font-size:13px}
+.chip.on{border-color:var(--pk);color:var(--pk)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.ov.s{display:flex}
+.md{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;width:100%;max-width:360px;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.md input,.md select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);width:100%}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(360px,100%);background:var(--card);border-left:1px solid var(--line);z-index:60;padding:16px;display:none;flex-direction:column;gap:8px;overflow:auto}
+.dr.s{display:flex}
+.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.wa{position:fixed;right:14px;bottom:14px;background:#25d366;color:#fff;border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:600;z-index:15}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+.pg{display:none}.pg.on{display:block}
+</style></head><body>
+<header><div class="bar">
+<div class="logo">Jajan Robux</div>
+<nav id="nav"><a data-t="akun" class="on">Akun Dijual</a><a data-t="robux">Topup Robux</a><a data-t="cara">Cara Pesan</a><a data-t="faq">FAQ</a></nav>
+<div class="r"><button class="ib" id="th" title="Mode terang">☀</button><button class="ib" id="cb" title="Keranjang">🛒<b id="cn">0</b></button><button class="btn" id="lb">Masuk</button></div>
+</div></header>
+<main>
+<section class="hero"><h1>Akun Roblox & Robux murah, pesan lewat WhatsApp.</h1><p>Pilih akun atau nominal Robux, masukkan ke keranjang, lalu kirim pesanan. Admin langsung proses.</p><button class="btn g" style="color:#fff;border-color:#fff8" onclick="go('akun')">Lihat akun</button></section>
+
+<div class="pg on" id="p-akun"><h2>Akun dijual</h2><p class="sub">Pilih kategori, lalu beli lewat WhatsApp.</p><div class="chips" id="kt"></div><div class="grid" id="ga"></div></div>
+
+<div class="pg" id="p-robux"><h2>Topup Robux</h2><p class="sub">Masukkan username, pilih nominal, tambahkan ke keranjang. Boleh beli paket yang sama lebih dari sekali.</p>
+<input id="un" placeholder="Username Roblox" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);width:100%;max-width:340px;margin-bottom:14px">
+<div class="grid" id="gr"></div></div>
+
+<div class="pg" id="p-cara"><h2>Cara pesan</h2><p class="sub">Tiga langkah, tanpa ribet.</p><div class="steps">
+<div class="c"><b>1. Pilih</b><span class="tag">Pilih akun atau paket Robux, masukkan ke keranjang.</span></div>
+<div class="c"><b>2. Chat</b><span class="tag">Tombol pesan membuka WhatsApp dengan detail pesanan yang sudah terisi.</span></div>
+<div class="c"><b>3. Bayar</b><span class="tag">Admin konfirmasi pembayaran, lalu mengirim data akun atau Robux.</span></div></div></div>
+
+<div class="pg" id="p-faq"><h2>Pertanyaan umum</h2><p class="sub">Aturan yang perlu kamu tahu.</p>
+<details><summary>Metode pembayaran apa saja?</summary><p class="tag">Transfer bank, e-wallet, dan QRIS. Detail dikirim admin lewat WhatsApp.</p></details>
+<details><summary>Apakah akun bisa diganti jika bermasalah?</summary><p class="tag">Hubungi admin dalam 30 menit setelah menerima data akun.</p></details>
+<details><summary>Berapa lama Robux masuk?</summary><p class="tag">Biasanya beberapa menit setelah pembayaran dikonfirmasi.</p></details></div>
+</main>
+<a class="wa" id="wa" target="_blank" rel="noopener">Chat WA</a>
+<footer>© 2026 Jajan Robux. Tidak berafiliasi dengan Roblox Corporation.</footer>
+
+<div class="ov" id="lg"><div class="md"><b id="lt">Masuk</b><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button class="btn" id="ls">Masuk</button><a class="tag" href="#" id="sw" style="text-align:center">Belum punya akun? Daftar</a><button class="btn g" onclick="lg.classList.remove('s')">Tutup</button></div></div>
+
+<div class="dr" id="dr"><b>Keranjang</b><div id="ci"></div><div class="li"><b>Total</b><b id="tt">Rp0</b></div><button class="btn" id="ord">Pesan via WhatsApp</button><button class="btn g" onclick="dr.classList.remove('s')">Tutup</button></div>
+
+<script>
+const K='jr_v2',$=i=>document.getElementById(i);
+const D={wa:'6281234567890',pw:'owner123',robux:[{id:1,r:100,p:15000,s:50},{id:2,r:500,p:70000,s:30},{id:3,r:1000,p:135000,s:20}],akun:[{id:1,t:'Akun Starter Lv 50',k:'Starter',p:75000,d:'Email bisa diganti, 3 item limited',st:'ada'},{id:2,t:'Akun Sultan',k:'Premium',p:350000,d:'Banyak item langka, Robux tersisa',st:'ada'}]};
+let db;try{db=JSON.parse(localStorage.getItem(K))||D}catch(e){db=D}
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+let cart=[],kat='Semua',user=localStorage.getItem('jr_user'),reg=false;
+function go(t){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id=='p-'+t));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t))}
+$('nav').onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+function render(){
+ const ks=['Semua',...new Set(db.akun.map(a=>a.k))];
+ $('kt').innerHTML=ks.map(k=>`<button class="chip ${k==kat?'on':''}" onclick="kat='${k}';render()">${k}</button>`).join('');
+ $('ga').innerHTML=db.akun.filter(a=>kat=='Semua'||a.k==kat).map(a=>`<div class="c ${a.st=='ada'?'':'out'}"><span class="tag">${a.k}</span><b>${a.t}</b><span class="tag">${a.d}</span><span class="p">${rp(a.p)}</span><button class="btn" ${a.st=='ada'?`onclick="add('a',${a.id})"`:'disabled'}>${a.st=='ada'?'Tambah ke keranjang':'Terjual'}</button></div>`).join('')||'<p class="tag">Belum ada akun.</p>';
+ $('gr').innerHTML=db.robux.map(r=>`<div class="c ${r.s>0?'':'out'}"><b>${r.r.toLocaleString('id-ID')} Robux</b><span class="tag">Stok ${r.s}</span><span class="p">${rp(r.p)}</span><button class="btn" ${r.s>0?`onclick="add('r',${r.id})"`:'disabled'}>${r.s>0?'Tambah ke keranjang':'Habis'}</button></div>`).join('');
+ $('wa').href='https://wa.me/'+db.wa;
+ $('lb').textContent=user?user:'Masuk';
+}
+function add(t,id){cart.push({t,id});cl()}
+function item(c){if(c.t=='a'){const a=db.akun.find(x=>x.id==c.id);return{n:'Akun: '+a.t,p:a.p}}const r=db.robux.find(x=>x.id==c.id);return{n:r.r+' Robux',p:r.p}}
+function cl(){$('cn').textContent=cart.length;$('ci').innerHTML=cart.map((c,i)=>{const x=item(c);return`<div class="li"><span>${x.n}</span><span>${rp(x.p)} <a href="#" onclick="cart.splice(${i},1);cl();return false">✕</a></span></div>`}).join('')||'<p class="tag">Keranjang kosong.</p>';$('tt').textContent=rp(cart.reduce((s,c)=>s+item(c).p,0))}
+$('cb').onclick=()=>dr.classList.add('s');
+$('ord').onclick=()=>{if(!cart.length)return;const u=$('un').value.trim();if(cart.some(c=>c.t=='r')&&!u){dr.classList.remove('s');go('robux');$('un').focus();return}
+ const m=`Halo admin Jajan Robux, saya mau pesan:\n${cart.map(c=>'- '+item(c).n+' ('+rp(item(c).p)+')').join('\n')}\nTotal: ${$('tt').textContent}${u?'\nUsername Roblox: '+u:''}`;
+ window.open('https://wa.me/'+db.wa+'?text='+encodeURIComponent(m),'_blank')};
+$('th').onclick=()=>{document.documentElement.classList.toggle('l');localStorage.setItem('jr_l',document.documentElement.classList.contains('l')?1:'')};
+if(localStorage.getItem('jr_l'))document.documentElement.classList.add('l');
+$('lb').onclick=()=>{if(user){if(confirm('Keluar dari akun '+user+'?')){user=null;localStorage.removeItem('jr_user');render()}return}lg.classList.add('s')};
+$('sw').onclick=e=>{e.preventDefault();reg=!reg;$('lt').textContent=$('ls').textContent=reg?'Daftar':'Masuk';$('sw').textContent=reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar'};
+$('ls').onclick=()=>{const u=$('lu').value.trim(),p=$('lp').value;if(!u||p.length<4){alert('Isi username dan password (minimal 4 karakter).');return}
+ const us=JSON.parse(localStorage.getItem('jr_us')||'{}');
+ if(reg){if(us[u]){alert('Username sudah dipakai.');return}us[u]=p;localStorage.setItem('jr_us',JSON.stringify(us))}else if(us[u]!==p){alert('Username atau password salah.');return}
+ user=u;localStorage.setItem('jr_user',u);lg.classList.remove('s');render()};
+render();cl();
+</script></body></html>

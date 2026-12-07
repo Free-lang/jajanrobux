@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Owner – Jajan Robux</title>
+<style>
+:root{--bg:#0e0b10;--card:#1a141d;--line:#2d2333;--tx:#f6eef8;--mut:#a595ab;--pk:#ff3d8b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;display:flex;min-height:100vh}
+button,input,select,textarea{font:inherit}
+aside{width:200px;background:var(--card);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+aside b{color:var(--pk);font-size:17px;padding:0 10px 12px}
+aside a{padding:10px 12px;border-radius:10px;color:var(--mut);cursor:pointer}
+aside a.on{background:var(--pk);color:#fff}
+main{flex:1;padding:18px;min-width:0}
+h2{margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input,select,textarea{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);flex:1;min-width:120px}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.btn.d{background:#5b1a33}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.sc{overflow-x:auto}
+.pg{display:none}.pg.on{display:block}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.st b{font-size:20px;color:var(--pk);display:block}
+#lgn{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;align-items:center;justify-content:center;padding:14px}
+@media(max-width:640px){body{flex-direction:column}aside{width:100%;flex-direction:row;overflow-x:auto;padding:8px;align-items:center}aside b{padding:0 8px}aside a{white-space:nowrap}}
+</style></head><body>
+<div id="lgn"><div class="card" style="width:100%;max-width:320px"><h2>Owner Jajan Robux</h2><div class="row"><input id="pw" type="password" placeholder="Password owner"></div><button class="btn" id="go">Masuk</button><p style="color:var(--mut);font-size:12px;margin-top:8px">Password awal: owner123 (ganti di Pengaturan).</p></div></div>
+<aside><b>Owner</b><a data-t="rg" class="on">Ringkasan</a><a data-t="rb">Kelola Robux</a><a data-t="ak">Kelola Akun</a><a data-t="pn">Pengaturan</a><a id="out" style="margin-top:auto">Keluar</a></aside>
+<main>
+<div class="pg on" id="p-rg"><h2>Ringkasan</h2><div class="st" id="sts"></div></div>
+
+<div class="pg" id="p-rb"><h2>Kelola Robux</h2>
+<div class="card"><div class="row"><input id="rr" type="number" placeholder="Jumlah Robux"><input id="rp" type="number" placeholder="Harga (Rp)"><input id="rs" type="number" placeholder="Stok"><button class="btn" id="ra">Tambah paket</button></div></div>
+<div class="card sc"><table><thead><tr><th>Robux</th><th>Harga</th><th>Stok</th><th></th></tr></thead><tbody id="tr"></tbody></table></div></div>
+
+<div class="pg" id="p-ak"><h2>Kelola Akun</h2>
+<div class="card"><div class="row"><input id="at" placeholder="Judul akun"><input id="ak" placeholder="Kategori (mis. Starter)"><input id="ap" type="number" placeholder="Harga (Rp)"></div>
+<div class="row"><textarea id="ad" rows="2" placeholder="Deskripsi singkat"></textarea></div><button class="btn" id="aa">Tambah akun</button></div>
+<div class="card sc"><table><thead><tr><th>Akun</th><th>Kategori</th><th>Harga</th><th>Status</th><th></th></tr></thead><tbody id="ta"></tbody></table></div></div>
+
+<div class="pg" id="p-pn"><h2>Pengaturan</h2><div class="card"><div class="row"><input id="wn" placeholder="Nomor WhatsApp (628xxx)"><input id="np" type="password" placeholder="Password owner baru (opsional)"></div><button class="btn" id="sv">Simpan</button></div></div>
+</main>
+<script>
+const K='jr_v2',$=i=>document.getElementById(i);
+const D={wa:'6281234567890',pw:'owner123',robux:[{id:1,r:100,p:15000,s:50},{id:2,r:500,p:70000,s:30},{id:3,r:1000,p:135000,s:20}],akun:[{id:1,t:'Akun Starter Lv 50',k:'Starter',p:75000,d:'Email bisa diganti, 3 item limited',st:'ada'},{id:2,t:'Akun Sultan',k:'Premium',p:350000,d:'Banyak item langka, Robux tersisa',st:'ada'}]};
+let db;try{db=JSON.parse(localStorage.getItem(K))||D}catch(e){db=D}
+const save=()=>{localStorage.setItem(K,JSON.stringify(db));draw()},rp=n=>'Rp'+Number(n).toLocaleString('id-ID'),nid=a=>Math.max(0,...a.map(x=>x.id))+1;
+$('go').onclick=()=>{if($('pw').value===db.pw){$('lgn').style.display='none';sessionStorage.setItem('jo',1)}else alert('Password salah.')};
+if(sessionStorage.getItem('jo'))$('lgn').style.display='none';
+$('out').onclick=()=>{sessionStorage.removeItem('jo');location.reload()};
+document.querySelector('aside').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+t))};
+function draw(){
+ $('sts').innerHTML=`<div><b>${db.robux.length}</b>Paket Robux</div><div><b>${db.robux.reduce((s,r)=>s+r.s,0)}</b>Total stok Robux</div><div><b>${db.akun.filter(a=>a.st=='ada').length}</b>Akun tersedia</div><div><b>${db.akun.filter(a=>a.st!='ada').length}</b>Akun terjual</div>`;
+ $('tr').innerHTML=db.robux.map(r=>`<tr><td><input type="number" value="${r.r}" onchange="ed('robux',${r.id},'r',+this.value)"></td><td><input type="number" value="${r.p}" onchange="ed('robux',${r.id},'p',+this.value)"></td><td><input type="number" value="${r.s}" onchange="ed('robux',${r.id},'s',+this.value)"></td><td><button class="btn d" onclick="del('robux',${r.id})">Hapus</button></td></tr>`).join('');
+ $('ta').innerHTML=db.akun.map(a=>`<tr><td><input value="${a.t}" onchange="ed('akun',${a.id},'t',this.value)"></td><td><input value="${a.k}" onchange="ed('akun',${a.id},'k',this.value)"></td><td><input type="number" value="${a.p}" onchange="ed('akun',${a.id},'p',+this.value)"></td><td><select onchange="ed('akun',${a.id},'st',this.value)"><option value="ada" ${a.st=='ada'?'selected':''}>Tersedia</option><option value="terjual" ${a.st!='ada'?'selected':''}>Terjual</option></select></td><td><button class="btn d" onclick="del('akun',${a.id})">Hapus</button></td></tr>`).join('');
+ $('wn').value=db.wa;
+}
+function ed(l,id,f,v){db[l].find(x=>x.id==id)[f]=v;save()}
+function del(l,id){if(confirm('Hapus item ini?')){db[l]=db[l].filter(x=>x.id!=id);save()}}
+$('ra').onclick=()=>{if(!$('rr').value||!$('rp').value)return alert('Isi jumlah Robux dan harga.');db.robux.push({id:nid(db.robux),r:+$('rr').value,p:+$('rp').value,s:+$('rs').value||0});['rr','rp','rs'].forEach(i=>$(i).value='');save()};
+$('aa').onclick=()=>{if(!$('at').value||!$('ap').value)return alert('Isi judul dan harga akun.');db.akun.push({id:nid(db.akun),t:$('at').value,k:$('ak').value||'Umum',p:+$('ap').value,d:$('ad').value,st:'ada'});['at','ak','ap','ad'].forEach(i=>$(i).value='');save()};
+$('sv').onclick=()=>{db.wa=$('wn').value.replace(/\D/g,'')||db.wa;if($('np').value.length>=4)db.pw=$('np').value;$('np').value='';save();alert('Tersimpan.')};
+draw();
+</script></body></html>
